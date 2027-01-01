@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten small AI models, five tests, one laptop, Akshay Kumar</title>
+<meta name="description" content="Ten small AI models on one laptop sorted job titles and guessed retail sales. What they got right, what a million answers cost in power, and two ways a test can fool you.">
+<link rel="canonical" href="https://akbknight.github.io/five-tests/">
+<meta property="og:title" content="Ten small AI models, five tests, one laptop">
+<meta property="og:description" content="Ten small AI models on one laptop sorted job titles and guessed retail sales. What they got right, what a million answers cost in power, and two ways a test can fool you.">
+<meta property="og:url" content="https://akbknight.github.io/five-tests/">
+<meta property="og:image" content="https://akbknight.github.io/brand/card.png">
+<link rel="icon" href="https://akbknight.github.io/brand/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("ak-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<link rel="stylesheet" href="assets/greenbar.css">
+<style>{{css}}</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="name" href="https://akbknight.github.io/"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104 54 16v88M26 70h28M104 16 54 56l50 48"/></svg>Akshay Kumar</a>
+  <nav aria-label="Main"><a href="https://akbknight.github.io/#projects">All projects</a><a class="keep" href="https://github.com/akbknight/five-tests">Code</a></nav>
+</header>
+<main id="main">
+<div class="wrap intro"><h1>Ten small AI models, five tests, one laptop</h1><p class="lede">These models fit on an 8 GB graphics card and work without the internet. They sorted 4,000 job titles from U.S. work visa filings and guessed 179 months of U.S. retail sales. The right answers are public, so every answer got checked.</p></div>
+
+<section class="wrap test"><div class="text"><h2>The best one is worth a few hundred examples</h2>
+<p>Each model got a job title and nothing else, and picked one of 12 kinds of work. The right answer is the occupation the employer filed. Gemma 4 E4B did best with 70.7%.</p>
+<p>Then a plain logistic regression learned the same job from real filings. After about 330 of them it's as good as Gemma, and after 1,000 it's ahead of all ten. With all 226,600 it gets 81.8%.</p>
+<p>The dashed line is the random forest graded on the filings it learned from. With 100 filings it gets 99% there and 64% on later ones.</p></div>
+<div><figure class="fig"><figcaption>4,000 later filings sorted right, by how many filings a small model learned from</figcaption><div id="worth"></div><div class="keys" id="worth-keys"></div></figure><div class="scroll" style="margin-top:40px"><table id="models"></table></div></div></section>
+
+<section class="wrap test"><div class="text"><h2>A million titles cost about a dollar in power</h2>
+<p>The graphics card draws 83 to 95 watts while a model answers. At 19.4 cents a kilowatt hour, the U.S. average in November 2026, that's $0.66 to $1.84 for a million titles.</p>
+<p>Only the graphics card is counted, not the rest of the laptop.</p></div>
+<div class="scroll"><table id="cost"></table></div></section>
+
+<section class="wrap test"><div class="text"><h2>A small net can learn it from the AI model</h2>
+<p>If you have no labels, the AI model can write them. Qwen3 8B sorted the 5,000 most common titles in 11 minutes. A small neural net learned from those answers and got 69.7% of the later filings right. Qwen itself gets 69.2%.</p>
+<p>The net sorts 12,850 titles a second, Qwen about 8.</p>
+<p>It learns the mistakes too. With the labels from the filings the same net gets 79.2%.</p></div>
+<figure class="fig"><figcaption>The same 4,000 filings sorted right, by how many titles the small net learned from</figcaption><div id="student"></div><div class="keys" id="student-keys"></div></figure></section>
+
+<section class="wrap test"><div class="text"><h2>Llama knew the sales up to 2019</h2>
+<p>I asked for U.S. retail sales in a month and gave no numbers. In every year from 2012 to 2019, Llama 3.1 8B's middle answer was less than 5% off. That's memory. After 2019 it was lost.</p>
+<p>Then the models got the 36 months before and guessed the next one, once under the real name and once as the sales of a made-up company. Nine of the ten did better with the made-up company. Qwen3 8B went from 4.6% off to 2.6%.</p>
+<p>A rule you can work out by hand is 2.5% off: the same month last year, times how much last month grew over the year. None of the ten beat it.</p></div>
+<figure class="fig"><label for="memory-model" class="pick">Model</label><select id="memory-model"></select><figcaption>How far off the middle guess was, by year. Lines stop at 20%</figcaption><div id="memory"></div><div class="keys" id="memory-keys"></div></figure></section>
+
+<section class="wrap test"><div class="text"><h2>A small leak looks like progress</h2>
+<p>Here some of the test titles went into the training part on purpose, answers included. It happens by accident when a record is in the data twice.</p>
+<p>With 10% leaked, logistic regression looks a point better. The AI model that gets to see five similar titles looks three points better. With half of them leaked, copying the most similar title goes from 62% to 81%, and it's still the same copying.</p>
+<p>Time leaks too. A random forest that's tested on random months of retail sales is 2.9% off. Tested on months after the ones it learned from, it's 3.7% off.</p></div>
+<figure class="fig"><figcaption>Right answers on 2,000 job titles, by how many of them had slipped into the training part</figcaption><div id="leak"></div><div class="keys" id="leak-keys"></div></figure></section>
+
+<section class="wrap text">
+<h2>What this doesn't show</h2>
+<p>These are ten small open models, squeezed to 4 bits, on one laptop with one way of asking. I'd expect bigger ones to do better and didn't test any.</p>
+<p>The filed occupation counts as the right answer. Employers file the same title under different occupations, so nothing gets to 100%.</p>
+<p>Two more models were on the laptop. DeepSeek R1 8B spent the 32 tokens it was allowed on thinking and never answered. Nimble 3 9B can't chat, so it turned the request down.</p>
+<p>The titles are from H-1B filings of the U.S. Department of Labor, decided from April to June 2026 to learn from and from July to September 2026 for the test. The sales are U.S. retail and food services, not adjusted for the season (Census Bureau, FRED series RSAFSNA). The price of power is from the Bureau of Labor Statistics (FRED series APU000072610).</p>
+<p><a href="https://github.com/akbknight/five-tests">Every answer, the code and the tests are on GitHub.</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>Made by <a href="https://akbknight.github.io/">Akshay Kumar</a>, <a href="mailto:ak8335a@american.edu">ak8335a@american.edu</a></span><button class="link" type="button" data-theme-button>Switch to dark</button></div></footer>
+<script id="numbers" type="application/json">{{numbers}}</script>
+<script src="assets/greenbar.js"></script>
+<script>{{js}}</script>
+</body>
+</html>

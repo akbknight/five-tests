@@ -1,0 +1,115 @@
+{
+ "price": 0.194,
+ "titles": 2405,
+ "idle": 12.5,
+ "models": {
+  "qwen3:4b-instruct-2507-q4_K_M": {
+   "accuracy": 0.6225,
+   "seconds": 0.1496,
+   "watts": 91.4,
+   "joules": 13.67,
+   "dollars per million": 0.74,
+   "read": 167,
+   "wrote": 7.4
+  },
+  "nemotron-3-nano:4b": {
+   "accuracy": 0.6883,
+   "seconds": 0.2165,
+   "watts": 93.1,
+   "joules": 20.16,
+   "dollars per million": 1.09,
+   "read": 179,
+   "wrote": 7.3
+  },
+  "qwen3.5:4b-q4_K_M": {
+   "accuracy": 0.6985,
+   "seconds": 0.2259,
+   "watts": 89.1,
+   "joules": 20.13,
+   "dollars per million": 1.08,
+   "read": 172,
+   "wrote": 7.3
+  },
+  "msi-qwen:latest": {
+   "accuracy": 0.6985,
+   "seconds": 0.2336,
+   "watts": 86.2,
+   "joules": 20.14,
+   "dollars per million": 1.09,
+   "read": 172,
+   "wrote": 7.3
+  },
+  "nemotron-3.5-bolt:e2b-q4_K_M": {
+   "accuracy": 0.6897,
+   "seconds": 0.146,
+   "watts": 83.3,
+   "joules": 12.16,
+   "dollars per million": 0.66,
+   "read": 171,
+   "wrote": 7.3
+  },
+  "qwen2.5-coder:7b": {
+   "accuracy": 0.6538,
+   "seconds": 0.1901,
+   "watts": 92.7,
+   "joules": 17.62,
+   "dollars per million": 0.95,
+   "read": 167,
+   "wrote": 7.4
+  },
+  "llama3.1:8b": {
+   "accuracy": 0.635,
+   "seconds": 0.1901,
+   "watts": 94.8,
+   "joules": 18.02,
+   "dollars per million": 0.97,
+   "read": 168,
+   "wrote": 7.4
+  },
+  "deepseek-r1:8b": {
+   "accuracy": 0.0,
+   "seconds": 0.5851,
+   "watts": 100.7,
+   "joules": 58.92,
+   "dollars per million": 3.17,
+   "read": 157,
+   "wrote": 32.0
+  },
+  "qwen3:8b": {
+   "accuracy": 0.6923,
+   "seconds": 0.1943,
+   "watts": 94.7,
+   "joules": 18.4,
+   "dollars per million": 0.99,
+   "read": 175,
+   "wrote": 7.2
+  },
+  "gemma4:e4b-it-qat": {
+   "accuracy": 0.707,
+   "seconds": 0.1987,
+   "watts": 84.9,
+   "joules": 16.87,
+   "dollars per million": 0.91,
+   "read": 171,
+   "wrote": 7.3
+  },
+  "mimo-v2.6:9b": {
+   "accuracy": 0.6977,
+   "seconds": 0.3321,
+   "watts": 86.6,
+   "joules": 28.76,
+   "dollars per million": 1.55,
+   "read": 168,
+   "wrote": 7.3
+  },
+  "qwen3.5:9b": {
+   "accuracy": 0.705,
+   "seconds": 0.3852,
+   "watts": 88.7,
+   "joules": 34.16,
+   "dollars per million": 1.84,
+   "read": 172,
+   "wrote": 10.6
+  }
+ }
+}

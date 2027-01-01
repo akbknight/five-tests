@@ -1,0 +1,10 @@
+.test { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 64px; align-items: start; }
+.test > * { min-width: 0; }
+.test .text p { margin-top: 16px; }
+.test .day { color: var(--ink-2); font-size: 16px; line-height: 22px; margin-bottom: 8px; }
+.test .fig { padding-top: 6px; }
+.test select { margin-bottom: 16px; max-width: 100%; }
+.test .pick { display: block; font-size: 15px; line-height: 20px; margin-bottom: 4px; }
+.text p { margin-top: 16px; max-width: 760px; }
+@media (max-width: 960px) { .test { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .test th, .test td { padding-inline: 6px; } .test .sheet thead .r { white-space: normal; } }
